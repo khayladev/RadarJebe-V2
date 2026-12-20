@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>Radar Jebe — by khayzstur</title>
+<style>
+:root{color-scheme:dark;--bg:#080808;--panel:#121212;--panel2:#191919;--line:#292929;--white:#f5f5f5;--muted:#999;--soft:#c9c9c9}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -15%,#292929 0,transparent 38%),var(--bg);color:var(--white);font:15px/1.55 Inter,system-ui,Arial,sans-serif}
+header{position:sticky;top:0;z-index:10;background:#080808ed;backdrop-filter:blur(15px);border-bottom:1px solid var(--line)}
+.top{max-width:1120px;margin:auto;padding:15px 20px;display:flex;justify-content:space-between;align-items:center}.brand{font-weight:950;letter-spacing:2.5px;font-size:18px}.brand small{display:block;color:#888;font-size:9px;letter-spacing:3px}
+.watermark{font-size:11px;color:#aaa;letter-spacing:1px}
+nav{max-width:1120px;margin:auto;padding:0 16px 12px;display:flex;gap:7px;overflow-x:auto}
+nav button,.btn{border:1px solid #333;background:#151515;color:#eee;padding:9px 13px;border-radius:10px;white-space:nowrap;cursor:pointer;font:inherit}
+nav button.active,.btn.primary{background:#f1f1f1;color:#090909;border-color:#f1f1f1;font-weight:800}
+main{max-width:1120px;margin:28px auto;padding:0 20px}.hero{padding:30px;border:1px solid #333;border-radius:22px;background:linear-gradient(135deg,#202020,#0e0e0e 72%);overflow:hidden}
+.eyebrow{font-size:10px;color:#aaa;letter-spacing:3px;text-transform:uppercase;font-weight:800}h1{font-size:clamp(32px,6vw,56px);line-height:1.04;letter-spacing:-2px;margin:12px 0}h2{margin:0 0 9px;font-size:23px}h3{margin:0 0 8px}.muted{color:var(--muted)}.small{font-size:12px;color:#888}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:19px;margin-top:15px}
+.price{font-size:28px;font-weight:900;letter-spacing:-1px}.badge{display:inline-block;border-radius:99px;padding:4px 10px;font-size:10px;font-weight:900;letter-spacing:1px}.up{background:#eee;color:#111}.down{background:#393939;color:#fff}.stable{background:#282828;color:#ddd}
+label{display:block;color:#bbb;font-size:12px;margin:12px 0 6px}input,textarea,select{width:100%;background:#080808;color:#fff;border:1px solid #343434;border-radius:10px;padding:11px 12px;font:inherit}textarea{min-height:75px;resize:vertical}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.hidden{display:none!important}.notice{background:#171717;border:1px solid #333;border-radius:12px;padding:12px;color:#aaa;font-size:12px;margin-top:13px}
+.market-tools{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px}.market-item{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:13px 0;border-bottom:1px solid #292929}.market-item:last-child{border:0}.market-name{font-weight:800}.market-sub{font-size:11px;color:#888}.market-price{text-align:right;font-weight:850}.empty{padding:18px;border:1px dashed #333;border-radius:12px;color:#888;text-align:center;margin-top:12px}
+.rowline{padding:12px 0;border-bottom:1px solid #292929;display:flex;justify-content:space-between;gap:12px}.rowline:last-child{border:0}
+a{color:#eee;text-underline-offset:3px}footer{text-align:center;color:#777;font-size:12px;padding:35px 15px}
+@media(max-width:650px){.grid,.market-tools{grid-template-columns:1fr}.hero{padding:23px}main{margin-top:18px}.top{padding:13px 16px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div class="brand">RADAR JEBE<small>COMMUNITY • PRICE WATCH</small></div><div class="watermark">by khayzstur</div></div>
+ <nav id="nav">
+  <button class="active" data-page="home">Beranda</button>
+  <button data-page="daftar">Daftar</button>
+  <button data-page="amanah">JB Amanah</button>
+  <button data-page="premium">Link GB &amp; SL Amanah</button>
+  <button data-page="nope">Nope JB Amanah</button>
+  <button data-page="top">Top Anak JB Teramanah</button>
+  <button data-page="buy">Buy Akses</button>
+ </nav>
+</header>
+<main>
+<section id="home" class="page">
+ <div class="hero"><div class="eyebrow">Radar Jebe • Market Monitor</div><h1>Pantau harga.<br>Lebih terarah.</h1><p class="muted">Pantauan harga akun game dan media sosial dalam satu tempat.</p><div class="watermark">BY KHAYZSTUR</div></div>
+ <div class="card">
+  <div class="eyebrow">Prediksi Harga Akun</div><h2 id="trendTitle">Belum ada pembaruan harga</h2><span id="trendBadge" class="badge stable">MENUNGGU DATA</span><p id="trendNote" class="muted">Prediksi akan diperbarui berdasarkan data yang dimasukkan admin.</p>
+  <p class="small">Prediksi bukan harga pasti. Harga dapat berbeda menurut spek, item, region, dan kondisi akun.</p>
+ </div>
+ <div class="card">
+  <div class="eyebrow">Radar Harga</div><h2>Harga Akun Game &amp; Sosmed</h2>
+  <div class="market-tools"><div><label for="marketFilter">Pilih kategori</label><select id="marketFilter" onchange="renderMarket()"><option value="all">Semua kategori</option><option>Free Fire</option><option>Roblox</option><option>Mobile Legends</option><option>Genshin Impact</option><option>HOK</option><option>eFootball</option><option>Clash of Clans</option><option>TikTok</option><option>Instagram</option></select></div><div><label for="marketSearch">Cari akun / kategori</label><input id="marketSearch" placeholder="Cari..." oninput="renderMarket()"></div></div>
+  <div id="marketList" class="empty">Belum ada data harga. Admin dapat menambahkan pembaruan melalui akses admin.</div>
+  <div class="notice">Radar ini menampilkan data yang dimasukkan admin. Tidak mengambil harga live otomatis dari marketplace.</div>
+ </div>
+ <div class="grid">
+  <div class="card"><h3>JB Amanah</h3><p class="muted">Lihat informasi komunitas JB Amanah.</p><button class="btn" onclick="showPage('amanah')">Lihat informasi</button></div>
+  <div class="card"><h3>Gabung Radar Jebe</h3><p class="muted">Daftarkan nama dan username kamu.</p><button class="btn primary" onclick="showPage('daftar')">Daftar anggota</button></div>
+ </div>
+</section>
+
+<section id="daftar" class="page hidden">
+ <div class="card"><div class="eyebrow">Community Registration</div><h2>Daftar Anggota</h2>
+  <form id="regForm"><label>Nama / username</label><input id="regName" required maxlength="40" placeholder="Nama kamu"><label>Username TikTok (opsional)</label><input id="regTiktok" maxlength="50" placeholder="@username"><label>Kontak (opsional)</label><input id="regContact" maxlength="40" placeholder="Kontak yang bisa dihubungi"><button class="btn primary" style="margin-top:14px">Kirim pendaftaran</button></form><p id="regMsg" class="small"></p>
+ </div>
+ <div class="card"><div class="eyebrow">Admin Only</div><h2>Admin Akses</h2><p class="muted">Masukkan kode admin di halaman pendaftaran ini untuk membuka panel pengelolaan.</p><label>Kode admin</label><input id="adminCode" type="password" placeholder="Kode admin"><button class="btn primary" onclick="activateAdmin()" style="margin-top:12px">Aktifkan admin</button><p id="adminMsg" class="small"></p></div>
+ <div id="adminPanel" class="hidden">
+  <div class="card"><span class="badge up">ADMIN AKTIF DI BROWSER INI</span><h2 style="margin-top:12px">Panel Admin Radar Jebe</h2>
+   <h3>Perbarui prediksi harga</h3><label>Arah prediksi</label><select id="trendDirection"><option value="up">Naik</option><option value="down">Turun</option><option value="stable">Stabil / belum pasti</option></select><label>Catatan prediksi</label><textarea id="trendText" placeholder="Contoh: berdasarkan data listing terbaru..."></textarea><button class="btn primary" onclick="saveTrend()">Simpan prediksi</button>
+   <div style="height:1px;background:#292929;margin:20px 0"></div>
+   <h3>Tambah data radar harga</h3><label>Kategori</label><select id="entryCategory"><option>Free Fire</option><option>Roblox</option><option>Mobile Legends</option><option>Genshin Impact</option><option>HOK</option><option>eFootball</option><option>Clash of Clans</option><option>TikTok</option><option>Instagram</option></select><label>Nama / tipe akun</label><input id="entryName" placeholder="Contoh: akun spek ..."><label>Harga (Rp)</label><input id="entryPrice" type="number" min="0" placeholder="Contoh: 150000"><label>Tren</label><select id="entryTrend"><option value="up">Naik</option><option value="down">Turun</option><option value="stable">Stabil</option></select><label>Catatan</label><input id="entryNote" placeholder="Detail spek atau sumber pengamatan"><button class="btn primary" onclick="addMarketEntry()" style="margin-top:13px">Tambah ke radar</button>
+   <div style="height:1px;background:#292929;margin:20px 0"></div>
+   <h3>Edit Top Anak JB Teramanah</h3><label>Nama / username</label><input id="topName" placeholder="Nama anggota"><label>Catatan</label><input id="topDesc" placeholder="Catatan singkat"><button class="btn primary" onclick="addTop()" style="margin-top:12px">Tambah ke daftar Top</button>
+  </div>
+ </div>
+</section>
+
+<section id="amanah" class="page hidden"><div class="card"><div class="eyebrow">Community Directory</div><h2>JB Amanah</h2><p class="muted">Halaman ini terbuka untuk semua pengunjung. Daftar atau informasi dapat ditambahkan admin.</p><div id="amanahList" class="empty">Belum ada informasi JB Amanah yang ditambahkan.</div><div class="notice">Periksa reputasi, bukti transaksi, dan identitas pihak terkait. Label komunitas bukan jaminan transaksi aman.</div></div></section>
+
+<section id="premium" class="page hidden"><div class="card"><span class="badge stable">PREMIUM ACCESS</span><h2 style="margin-top:12px">Link GB &amp; SL Amanah</h2><p class="muted">Halaman khusus anggota premium.</p><label>Kode premium</label><input id="premiumCode" type="password" placeholder="Masukkan kode premium"><button class="btn primary" onclick="activatePremium()" style="margin-top:12px">Buka akses premium</button><p id="premiumMsg" class="small"></p><div id="premiumContent" class="hidden"><h3>Akses Premium Aktif</h3><p class="muted">Area premium terbuka pada browser ini.</p><div id="premiumLinks" class="empty">Belum ada link GB &amp; SL yang ditambahkan admin.</div></div><div class="notice">Kode premium berbeda dari kode admin. Kode hanya dapat diaktifkan satu kali pada browser ini.</div></div></section>
+
+<section id="nope" class="page hidden"><div class="card"><div class="eyebrow">Trusted Contacts</div><h2>Nope JB Amanah</h2><p class="muted">Ruang informasi kontak dan catatan komunitas.</p><div class="empty">Belum ada data yang ditambahkan.</div></div></section>
+
+<section id="top" class="page hidden"><div class="card"><div class="eyebrow">Community Ranking</div><h2>Top Anak JB Teramanah</h2><div id="topList" class="empty">Belum ada daftar yang ditambahkan.</div><div class="notice">Daftar dapat dilihat semua pengunjung. Peringkat bukan jaminan keamanan transaksi.</div></div></section>
+
+<section id="buy" class="page hidden"><div class="hero"><div class="eyebrow">Membership</div><h1>Buy Akses</h1><p class="muted">Akses premium Radar Jebe.</p></div><div class="card"><h2>Premium Akses</h2><p class="muted">Masukkan kode premium yang diberikan admin. Kode premium berbeda dari kode admin.</p><label>Kode premium</label><input id="buyPremiumCode" type="password" placeholder="Kode premium"><button class="btn primary" onclick="activatePremium('buyPremiumCode','buyPremiumMsg')" style="margin-top:12px">Aktifkan Premium</button><p id="buyPremiumMsg" class="small"></p></div><div class="card"><h2>Buy Akses Chat Nope</h2><p class="price">082374091977 <span class="small">[1]</span></p><p><a href="https://wa.me/6282374091977" target="_blank" rel="noopener">Chat melalui WhatsApp</a></p><p>Atau kunjungi saluran:</p><p><a href="https://whatsapp.com/channel/0029Vb9dl5L0AgW64hMfEX2A" target="_blank" rel="noopener">WhatsApp Channel</a></p></div><div class="card"><h2>TIKTOK</h2><a href="https://www.tiktok.com/@khayzstur.id" target="_blank" rel="noopener">tiktok.com/@khayzstur.id</a></div></section>
+</main>
+<footer>© 2026 RADAR JEBE · by khayzstur</footer>
+<script>
+const ADMIN_CODE='Khayzsadmin03';
+const PREMIUM_CODE='KHZY11DEvS';
+const LOCK_TIME=24*60*60*1000;
+const pages=[...document.querySelectorAll('.page')];
+function showPage(id){pages.forEach(p=>p.classList.toggle('hidden',p.id!==id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function attemptCode(type,code){
+ const prefix='rj_'+type+'_';
+ const lock=Number(localStorage.getItem(prefix+'lock')||0);
+ if(Date.now()<lock)return {ok:false,msg:'Terkunci sampai '+new Date(lock).toLocaleString('id-ID')+'.'};
+ if(localStorage.getItem(prefix+'used'))return {ok:false,msg:'Kode ini sudah pernah digunakan pada browser ini.'};
+ if(!code)return {ok:false,msg:'Masukkan kode terlebih dahulu.'};
+ const expected=type==='admin'?ADMIN_CODE:PREMIUM_CODE;
+ if(code!==expected){
+  const n=Number(localStorage.getItem(prefix+'tries')||0)+1;
+  if(n>=5){localStorage.setItem(prefix+'lock',String(Date.now()+LOCK_TIME));localStorage.removeItem(prefix+'tries');return {ok:false,msg:'5 kali salah. Input kode dikunci selama 24 jam.'};}
+  localStorage.setItem(prefix+'tries',String(n));return {ok:false,msg:'Kode salah. Sisa percobaan: '+(5-n)+'.'};
+ }
+ localStorage.setItem(prefix+'used','1');localStorage.removeItem(prefix+'tries');return {ok:true,msg:'Kode berhasil digunakan satu kali pada browser ini.'};
+}
+function activateAdmin(){const r=attemptCode('admin',document.getElementById('adminCode').value.trim());adminMsg.textContent=r.msg;if(r.ok){adminPanel.classList.remove('hidden');localStorage.setItem('rj_admin_active','1');} }
+function activatePremium(inputId='premiumCode',msgId='premiumMsg'){const r=attemptCode('premium',document.getElementById(inputId).value.trim());document.getElementById(msgId).textContent=r.msg;if(r.ok){localStorage.setItem('rj_premium_active','1');premiumContent.classList.remove('hidden');renderPremium();}}
+function renderPremium(){if(localStorage.getItem('rj_premium_active'))premiumContent.classList.remove('hidden');const links=JSON.parse(localStorage.getItem('rj_premium_links')||'[]');premiumLinks.innerHTML=links.length?links.map(x=>`<p><a href="${safeUrl(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a></p>`).join(''):'Belum ada link GB & SL yang ditambahkan admin.';}
+function safeUrl(u){try{const x=new URL(u);return ['https:','http:'].includes(x.protocol)?x.href:'#';}catch{return '#';}}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+document.getElementById('regForm').addEventListener('submit',e=>{e.preventDefault();const a=JSON.parse(localStorage.getItem('rj_regs')||'[]');a.push({name:regName.value.trim(),tiktok:regTiktok.value.trim(),contact:regContact.value.trim(),date:new Date().toLocaleDateString('id-ID')});localStorage.setItem('rj_regs',JSON.stringify(a));regMsg.textContent='Pendaftaran tersimpan di browser ini.';e.target.reset();});
+function saveTrend(){localStorage.setItem('rj_trend',JSON.stringify({d:trendDirection.value,t:trendText.value.trim()}));renderTrend();alert('Prediksi disimpan pada browser ini.');}
+function renderTrend(){const x=JSON.parse(localStorage.getItem('rj_trend')||'null');if(!x)return;trendTitle.textContent=x.d==='up'?'Harga diprediksi naik':x.d==='down'?'Harga diprediksi turun':'Harga relatif stabil';trendBadge.textContent=x.d==='up'?'NAIK':x.d==='down'?'TURUN':'STABIL';trendBadge.className='badge '+x.d;trendNote.textContent=x.t||'Belum ada catatan.';}
+function addMarketEntry(){const name=entryName.value.trim(),price=Number(entryPrice.value);if(!name||!Number.isFinite(price)||price<0){alert('Isi nama akun dan harga yang valid.');return;}const a=JSON.parse(localStorage.getItem('rj_market')||'[]');a.unshift({cat:entryCategory.value,name,price,trend:entryTrend.value,note:entryNote.value.trim(),date:new Date().toLocaleDateString('id-ID')});localStorage.setItem('rj_market',JSON.stringify(a));entryName.value='';entryPrice.value='';entryNote.value='';renderMarket();}
+function renderMarket(){const a=JSON.parse(localStorage.getItem('rj_market')||'[]'),f=marketFilter.value,q=marketSearch.value.toLowerCase();const list=a.filter(x=>(f==='all'||x.cat===f)&&(x.cat+' '+x.name+' '+x.note).toLowerCase().includes(q));marketList.innerHTML=list.length?list.map(x=>`<div class="market-item"><div><div class="market-name">${esc(x.name)}</div><div class="market-sub">${esc(x.cat)} · ${esc(x.date)}${x.note?' · '+esc(x.note):''}</div><span class="badge ${x.trend}">${x.trend==='up'?'NAIK':x.trend==='down'?'TURUN':'STABIL'}</span></div><div class="market-price">Rp ${Number(x.price).toLocaleString('id-ID')}</div></div>`).join(''):'<div class="empty">Belum ada data harga untuk kategori ini.</div>';}
+function addTop(){const n=topName.value.trim(),d=topDesc.value.trim();if(!n)return;const a=JSON.parse(localStorage.getItem('rj_top')||'[]');a.push({n,d});localStorage.setItem('rj_top',JSON.stringify(a));topName.value='';topDesc.value='';renderTop();}
+function renderTop(){const a=JSON.parse(localStorage.getItem('rj_top')||'[]');topList.className=a.length?'':'empty';topList.innerHTML=a.length?a.map((x,i)=>`<div class="rowline"><div><b>${i+1}. ${esc(x.n)}</b><div class="small">${esc(x.d)}</div></div></div>`).join(''):'Belum ada daftar yang ditambahkan.';}
+renderTop();renderMarket();renderTrend();renderPremium();
+if(localStorage.getItem('rj_admin_active'))adminPanel.classList.remove('hidden');
+</script>
+</body>
+</html>
